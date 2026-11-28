@@ -11,6 +11,7 @@ namespace Адаптер
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
             InitFormatCombos();
         }
         private void InitFormatCombos()
