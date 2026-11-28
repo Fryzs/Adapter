@@ -28,9 +28,7 @@ namespace Адаптер.Adapter
                 case ImageFormatType.Bitmap:
                     {
                         var b = new BitmapImage();
-                        string temp = System.IO.Path.GetTempFileName();
-                        data.Bitmap.Save(temp, ImageFormat.Bmp);
-                        b.LoadBitmap(temp);
+                        b.SetBitmap(data.Bitmap);
                         return new BitmapImageAdapter(b);
                     }
                 case ImageFormatType.Jpeg:

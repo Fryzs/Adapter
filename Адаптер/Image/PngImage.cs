@@ -13,7 +13,7 @@ namespace Адаптер.Image
 
         public void LoadPng(string path)
         {
-            _bitmap = new Bitmap(path);
+            _bitmap = Адаптер.Image.ImageFiles.LoadCopy(path);
         }
 
         public void SavePng(string path)

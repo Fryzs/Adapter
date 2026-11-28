@@ -6,7 +6,7 @@ namespace Адаптер
 {
     public partial class Form1 : Form
     {
-        private IImage currentImage;
+        private IImage? currentImage;
 
         public Form1()
         {
@@ -32,43 +32,39 @@ namespace Адаптер
             return (ImageFormatType)Enum.Parse(typeof(ImageFormatType), combo.SelectedItem.ToString());
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
+        private void ShowError(string action, Exception ex) =>
+            MessageBox.Show(this, $"{action}:\n{ex.Message}", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         private void button1_Click(object sender, EventArgs e)
         {
-            var ofd = new OpenFileDialog();
+            using var ofd = new OpenFileDialog();
             ofd.Title = "Виберіть зображення";
             ofd.Filter = "Image Files|*.bmp;*.jpg;*.jpeg;*.png;*.gif|All files|*.*";
 
             if (ofd.ShowDialog() != DialogResult.OK)
                 return;
 
-            var sourceFormat = GetSelectedFormat(comboBox1);
-
-            switch (sourceFormat)
+            IImage image = GetSelectedFormat(comboBox1) switch
             {
-                case ImageFormatType.Vector:
-                    currentImage = new VectorImageAdapter(new VectorImage());
-                    break;
-                case ImageFormatType.Bitmap:
-                    currentImage = new BitmapImageAdapter(new BitmapImage());
-                    break;
-                case ImageFormatType.Jpeg:
-                    currentImage = new JpegImageAdapter(new JpegImage());
-                    break;
-                case ImageFormatType.Png:
-                default:
-                    currentImage = new PngImageAdapter(new PngImage());
-                    break;
+                ImageFormatType.Vector => new VectorImageAdapter(new VectorImage()),
+                ImageFormatType.Bitmap => new BitmapImageAdapter(new BitmapImage()),
+                ImageFormatType.Jpeg => new JpegImageAdapter(new JpegImage()),
+                _ => new PngImageAdapter(new PngImage()),
+            };
+
+            try
+            {
+                // Не-зображення або пошкоджений файл раніше аварійно закривали програму.
+                image.Load(ofd.FileName);
+            }
+            catch (Exception ex) when (ex is IOException or OutOfMemoryException or ArgumentException or UnauthorizedAccessException)
+            {
+                ShowError("Не вдалося відкрити зображення", ex);
+                return;
             }
 
-            currentImage.Load(ofd.FileName);
-
-            var data = currentImage.GetData();
-            pictureBox1.Image = data.Bitmap;
+            currentImage = image;
+            pictureBox1.Image = currentImage.GetData().Bitmap;
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -81,12 +77,18 @@ namespace Адаптер
 
             var targetFormat = GetSelectedFormat(comboBox2);
 
-            currentImage = ImageConverterService.Convert(currentImage, targetFormat);
+            try
+            {
+                currentImage = ImageConverterService.Convert(currentImage, targetFormat);
+            }
+            catch (InvalidOperationException ex)
+            {
+                ShowError("Не вдалося конвертувати", ex);
+                return;
+            }
 
-            var data = currentImage.GetData();
-            pictureBox1.Image = data.Bitmap;
-
-            MessageBox.Show("Конвертація виконана у формат: " + currentImage.Format);
+            pictureBox1.Image = currentImage.GetData().Bitmap;
+            MessageBox.Show(this, "Конвертація виконана у формат: " + currentImage.Format);
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -97,7 +99,7 @@ namespace Адаптер
                 return;
             }
 
-            var sfd = new SaveFileDialog();
+            using var sfd = new SaveFileDialog();
             sfd.Title = "Зберегти зображення";
 
             switch (currentImage.Format)
@@ -120,8 +122,16 @@ namespace Адаптер
             if (sfd.ShowDialog() != DialogResult.OK)
                 return;
 
-            currentImage.Save(sfd.FileName);
-            MessageBox.Show("Зображення збережено.");
+            try
+            {
+                currentImage.Save(sfd.FileName);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Runtime.InteropServices.ExternalException)
+            {
+                ShowError("Не вдалося зберегти зображення", ex);
+                return;
+            }
+            MessageBox.Show(this, "Зображення збережено.");
         }
     }
 }

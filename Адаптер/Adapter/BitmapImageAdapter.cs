@@ -38,21 +38,8 @@ namespace Адаптер.Adapter
         {
             if (data != null && data.Bitmap != null)
             {
-                // У реальному коді варто мати SetBitmap,
-                // але для демонстрації зробимо невеличкий хак:
-                var tmp = new BitmapImageFieldHack(data.Bitmap);
-                _bitmap.LoadBitmap(tmp.TempFilePath);
+                _bitmap.SetBitmap(data.Bitmap);
             }
-        }
-    }
-    public class BitmapImageFieldHack
-    {
-        public string TempFilePath { get; }
-
-        public BitmapImageFieldHack(Bitmap bitmap)
-        {
-            TempFilePath = System.IO.Path.GetTempFileName();
-            bitmap.Save(TempFilePath, ImageFormat.Bmp);
         }
     }
 }

@@ -13,7 +13,12 @@ namespace Адаптер.Image
 
         public void LoadBitmap(string path)
         {
-            Bitmap = new Bitmap(path);
+            Bitmap = Адаптер.Image.ImageFiles.LoadCopy(path);
+        }
+
+        public void SetBitmap(Bitmap bitmap)
+        {
+            Bitmap = new Bitmap(bitmap);
         }
 
         public void SaveBitmap(string path)

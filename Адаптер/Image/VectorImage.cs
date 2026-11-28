@@ -14,7 +14,7 @@ namespace Адаптер
 
         public void LoadSvg(string path)
         {
-            _bitmap = new Bitmap(path);
+            _bitmap = Адаптер.Image.ImageFiles.LoadCopy(path);
         }
 
         public void SaveSvg(string path)
