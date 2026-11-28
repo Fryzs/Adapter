@@ -43,24 +43,24 @@
             // 
             comboBox1.DisplayMember = "1";
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(23, 52);
+            comboBox1.Location = new System.Drawing.Point(20, 36);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(136, 23);
+            comboBox1.Size = new System.Drawing.Size(160, 23);
             comboBox1.TabIndex = 0;
             // 
             // comboBox2
             // 
             comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(198, 52);
+            comboBox2.Location = new System.Drawing.Point(200, 36);
             comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(121, 23);
+            comboBox2.Size = new System.Drawing.Size(160, 23);
             comboBox2.TabIndex = 1;
             // 
             // button1
             // 
-            button1.Location = new Point(58, 169);
+            button1.Location = new System.Drawing.Point(380, 33);
             button1.Name = "button1";
-            button1.Size = new Size(75, 23);
+            button1.Size = new System.Drawing.Size(100, 30);
             button1.TabIndex = 2;
             button1.Text = "Load";
             button1.UseVisualStyleBackColor = true;
@@ -68,9 +68,9 @@
             // 
             // button2
             // 
-            button2.Location = new Point(139, 169);
+            button2.Location = new System.Drawing.Point(490, 33);
             button2.Name = "button2";
-            button2.Size = new Size(75, 23);
+            button2.Size = new System.Drawing.Size(100, 30);
             button2.TabIndex = 3;
             button2.Text = "Convert";
             button2.UseVisualStyleBackColor = true;
@@ -78,9 +78,9 @@
             // 
             // button3
             // 
-            button3.Location = new Point(220, 169);
+            button3.Location = new System.Drawing.Point(600, 33);
             button3.Name = "button3";
-            button3.Size = new Size(75, 23);
+            button3.Size = new System.Drawing.Size(100, 30);
             button3.TabIndex = 4;
             button3.Text = "Save";
             button3.UseVisualStyleBackColor = true;
@@ -88,17 +88,20 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.Location = new Point(355, 52);
+            pictureBox1.Location = new System.Drawing.Point(20, 80);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(178, 155);
-            pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
+            pictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox1.BackColor = System.Drawing.Color.White;
+            pictureBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            pictureBox1.Size = new System.Drawing.Size(680, 320);
+            pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(72, 34);
+            label1.Location = new System.Drawing.Point(20, 14);
             label1.Name = "label1";
             label1.Size = new Size(35, 15);
             label1.TabIndex = 6;
@@ -107,7 +110,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(239, 34);
+            label2.Location = new System.Drawing.Point(200, 14);
             label2.Name = "label2";
             label2.Size = new Size(45, 15);
             label2.TabIndex = 7;
@@ -117,7 +120,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new System.Drawing.Size(720, 420);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(pictureBox1);
